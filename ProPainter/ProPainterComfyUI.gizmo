@@ -34,10 +34,16 @@ Group {
   inputs 0
   file_type exr
   origset true
-  colorspace "Output - sRGB"
+  raw true
   name Read1
   xpos 123
-  ypos 228
+  ypos 120
+ }
+ OCIODisplay {
+  invert true
+  name OCIODisplay2
+  xpos 123
+  ypos 212
  }
  Input {
   inputs 0
@@ -79,18 +85,20 @@ set N99c54c00 [stack 0]
   ypos 416
  }
 push $N99c54c00
+ OCIODisplay {
+  name OCIODisplay1
+  xpos -126
+  ypos 169
+ }
  Write {
   channels rgba
   file_type exr
   first_part rgba
-  colorspace "Output - sRGB"
+  raw true
   create_directories true
   version 39
-  ocioColorspace scene_linear
-  display ACES
-  view sRGB
   name Write1
   xpos -126
-  ypos 169 
+  ypos 240
  }
 end_group
