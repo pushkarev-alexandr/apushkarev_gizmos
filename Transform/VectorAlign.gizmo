@@ -1,0 +1,146 @@
+#! C:/Program Files/Nuke16.0v7/nuke-16.0.7.dll -nx
+version 16.0 v7
+Gizmo {
+inputs 3
+addUserKnob {20 VectorAlignTab l VectorAlign}
+addUserKnob {41 channels T IDistort1.channels}
+addUserKnob {6 show_map l "show vector map" +STARTLINE}
+addUserKnob {6 ignore_by_mask l "ignore by mask" +STARTLINE}
+addUserKnob {26 version_author l "" +STARTLINE T "<span style=\"color:#666\"><br/><b>VectorAlign v1.0</b> | Pushkarev Aleksandr | 2026</span>"}
+}
+Input {
+inputs 0
+name mask
+xpos 783
+ypos -14
+number 2
+}
+Dot {
+name Dot1
+note_font_size 30
+xpos 814
+ypos 116
+}
+set N68cbc400 [stack 0]
+Dot {
+name Dot2
+note_font_size 30
+xpos 814
+ypos 160
+}
+Input {
+inputs 0
+name Reference
+xpos 643
+ypos -14
+number 1
+}
+Copy {
+inputs 2
+from0 rgba.alpha
+to0 rgba.alpha
+name Copy1
+xpos 643
+ypos 153
+disable {{"!\[exists parent.input2]||!ignore_by_mask"}}
+}
+set Ca8bd8d00 [stack 0]
+TimeWarp {
+lookup {{"floor(frame / 2)"}}
+time ""
+filter none
+name TimeWarp2
+xpos 643
+ypos 216
+}
+push $N68cbc400
+Input {
+inputs 0
+name Source
+xpos 512
+ypos -14
+}
+clone $Ca8bd8d00 {
+inputs 2
+xpos 512
+ypos 109
+selected false
+}
+TimeWarp {
+lookup {{"floor(frame / 2)"}}
+time ""
+filter none
+name TimeWarp1
+xpos 512
+ypos 215
+}
+Switch {
+inputs 2
+which {{"frame % 2"}}
+name Switch1
+xpos 512
+ypos 292
+}
+VectorGenerator {
+motionEstimation Regularized
+output Background
+name VectorGenerator1
+xpos 512
+ypos 403
+}
+EdgeExtend {
+channels motion
+matte "Source Inverted Alpha"
+detailAmount 0
+premultiply false
+name EdgeExtend1
+xpos 512
+ypos 554
+disable {{!ignore_by_mask}}
+}
+Shuffle2 {
+fromInput1 {
+{0}
+B
+}
+in1 forward
+out1 rgb
+fromInput2 {
+{0}
+B
+}
+mappings "3 black -1 -1 rgba.blue 0 2 forward.u 0 0 rgba.red 0 0 forward.v 0 1 rgba.green 0 1"
+name Shuffle1
+xpos 512
+ypos 646
+disable {{!show_map}}
+}
+IDistort {
+channels rgba
+uv forward
+uv_scale -1
+name IDistort1
+xpos 512
+ypos 684
+disable {{show_map}}
+}
+Remove {
+channels motion
+name Remove1
+xpos 512
+ypos 710
+}
+TimeWarp {
+lookup {{"frame * 2"}}
+time ""
+filter nearest
+name TimeWarp3
+xpos 512
+ypos 791
+}
+Output {
+name Output1
+xpos 512
+ypos 879
+}
+end_group

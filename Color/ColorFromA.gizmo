@@ -1,0 +1,89 @@
+#! C:/Program Files/Nuke16.0v7/nuke-16.0.7.dll -nx
+version 16.0 v7
+Gizmo {
+inputs 2
+tile_color 0x7aa9ff00
+addUserKnob {20 ColorFromATab l ColorFromA}
+addUserKnob {41 size l "Blur size" T Blur1.size}
+addUserKnob {6 show_blur l "show blured image" +STARTLINE}
+addUserKnob {41 mix T Merge2.mix}
+addUserKnob {26 version_author l "" +STARTLINE T "<span style=\"color:#666\"><br/><b>ColorFromA v1.0</b> | Pushkarev Aleksandr | 2026</span>"}
+}
+Input {
+inputs 0
+name B
+xpos 345
+ypos 637
+}
+Dot {
+name Dot20
+note_font_size 30
+xpos 376
+ypos 785
+}
+set N48fa4c00 [stack 0]
+Blur {
+channels rgb
+size 50
+name Blur1
+xpos 147
+ypos 778
+}
+set C56c5de00 [stack 0]
+Dot {
+name Dot2
+note_font_size 30
+xpos 178
+ypos 860
+}
+set N48fa5000 [stack 0]
+Input {
+inputs 0
+name A
+xpos 37
+ypos 637
+number 1
+}
+clone $C56c5de00 {
+xpos 37
+ypos 778
+selected false
+}
+Dot {
+name Dot1
+note_font_size 30
+xpos 68
+ypos 956
+}
+push $N48fa5000
+Merge2 {
+inputs 2
+operation divide
+output rgb
+name Merge1
+xpos 147
+ypos 955
+}
+push $N48fa4c00
+Merge2 {
+inputs 2
+operation multiply
+output rgb
+name Merge2
+selected true
+xpos 345
+ypos 955
+}
+Switch {
+inputs 2
+which {{show_blur}}
+name Switch1
+xpos 345
+ypos 1022
+}
+Output {
+name Output1
+xpos 345
+ypos 1099
+}
+end_group
